@@ -21,6 +21,7 @@ n = np.arange(num_seeds)
 # 4b. Angle of each seed (n × golden angle)
 phi = (1 + np.sqrt(5)) / 2
 golden_angle = 2 * np.pi / phi ** 2
+golden_angle = np.deg2rad(180) # EXPERIMENT: overrides the golden angle
 angle = n * golden_angle
 
 # 4c. Distance from the center (c × √n)
@@ -37,6 +38,10 @@ ax.scatter(x, y, s=20, color=seed_color)
 # 6. Keep proportions equal and hide the axes
 ax.set_aspect("equal")
 ax.axis("off")
+limit = radius.max() * 1.05
+ax.set_xlim(-limit, limit)
+ax.set_ylim(-limit, limit)
 
 # 7. Show the plot
+ax.set_title(f"{np.rad2deg(golden_angle):.1f}°", color="white", fontsize=20)
 plt.show()
