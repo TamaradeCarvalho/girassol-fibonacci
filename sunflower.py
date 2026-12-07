@@ -15,13 +15,13 @@ ax.set_facecolor(background_color)
 seed_color = "#f2b705"
 
 # 4a. Number the seeds (n = 0, 1, 2, 3, ...)
-num_seeds = 500
+num_seeds = 1000
 n = np.arange(num_seeds)
 
 # 4b. Angle of each seed (n × golden angle)
 phi = (1 + np.sqrt(5)) / 2
 golden_angle = 2 * np.pi / phi ** 2
-golden_angle = np.deg2rad(180) # EXPERIMENT: overrides the golden angle
+#golden_angle = np.deg2rad(137.7) # EXPERIMENT: overrides the golden angle
 angle = n * golden_angle
 
 # 4c. Distance from the center (c × √n)
