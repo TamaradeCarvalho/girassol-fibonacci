@@ -11,13 +11,32 @@ background_color = "#14321f"
 fig.patch.set_facecolor(background_color)
 ax.set_facecolor(background_color)
 
-# 4. Draw a golden dot at the center (0, 0)
+# 4. Calculate the seed positions
 seed_color = "#f2b705"
-ax.scatter(0, 0, s=200, color= seed_color)
 
-# 5. Keep proportions equal and hide the axes
+# 4a. Number the seeds (n = 0, 1, 2, 3, ...)
+num_seeds = 500
+n = np.arange(num_seeds)
+
+# 4b. Angle of each seed (n × golden angle)
+phi = (1 + np.sqrt(5)) / 2
+golden_angle = 2 * np.pi / phi ** 2
+angle = n * golden_angle
+
+# 4c. Distance from the center (c × √n)
+c = 1
+radius = c * np.sqrt(n)
+
+# 4d. Convert angle + distance into x, y
+x = radius * np.cos(angle)
+y = radius * np.sin(angle)
+
+# 5. Draw the seeds
+ax.scatter(x, y, s=20, color=seed_color)
+
+# 6. Keep proportions equal and hide the axes
 ax.set_aspect("equal")
 ax.axis("off")
 
-# 6. Show the plot
+# 7. Show the plot
 plt.show()
