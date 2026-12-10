@@ -46,7 +46,26 @@ petal_length = head_radius * 0.7
 petal_width = head_radius * 0.22
 petal_color = "#f2b705"
 
-# 5. Draw the petals, then the seeds
+# 5. Draw the back petals, the front petals, then the seeds
+back_petal_color = "#d99a00"
+
+for k in range(num_petals):
+    petal_angle = (k + 0.5) * 2 * np.pi / num_petals
+    distance = head_radius + petal_length * 0.35
+    petal_x = distance * np.cos(petal_angle)
+    petal_y = distance * np.sin(petal_angle)
+
+    petal = Ellipse(
+        (petal_x, petal_y),
+        width=petal_length * 1.05,
+        height=petal_width,
+        angle=np.rad2deg(petal_angle),
+        facecolor=back_petal_color,
+        edgecolor="#9a6a00",
+        linewidth=1.5,
+    )
+    ax.add_patch(petal)
+
 for k in range(num_petals):
     petal_angle = k * 2 * np.pi / num_petals
     distance = head_radius + petal_length * 0.35
@@ -75,7 +94,7 @@ def update(frame):
 # 6. Keep proportions equal and hide the axes
 ax.set_aspect("equal")
 ax.axis("off")
-limit = (head_radius + petal_length) * 1.05
+limit = (head_radius + petal_length) * 1.1
 ax.set_xlim(-limit, limit)
 ax.set_ylim(-limit, limit)
 
