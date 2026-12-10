@@ -4,8 +4,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib.animation import FuncAnimation
 from matplotlib.colors import LinearSegmentedColormap
-from matplotlib.patches import Ellipse
-from matplotlib.patches import Ellipse, Rectangle
+from matplotlib.patches import Ellipse, Rectangle, Polygon
 
 # 2. Create a square figure
 fig, ax = plt.subplots(figsize=(5.4, 9.6))
@@ -102,6 +101,57 @@ for k in range(num_petals):
     ax.add_patch(petal)
 
 seeds = ax.scatter(x, y, s=20, c=n, cmap=sunflower_cmap, zorder=3)
+
+# Leaves
+leaf_light = "#5fa84a"
+leaf_dark = "#3d7a30"
+leaf_edge = "#2a5622"
+vein_color = "#2a5622"
+
+
+def draw_leaf(base_x, base_y, length, width, angle_deg, flip=False):   # ← 1. add ", flip=False"
+    # 1. Leaf outline along its length (s = 0 at the stem, 1 at the tip)
+    s = np.linspace(0, 1, 60)
+    half = width / 2 * np.sin(np.pi * s ** 0.7)
+    if flip:                                                           # ← 2. add these
+        half = -half
+
+    # 2. Rotate and move a list of points to the right place
+    a = np.deg2rad(angle_deg)
+
+    def place(px, py):
+        rx = base_x + px * np.cos(a) - py * np.sin(a)
+        ry = base_y + px * np.sin(a) + py * np.cos(a)
+        return np.column_stack((rx, ry))
+
+    # 3. Light upper half and dark lower half
+    upper = place(np.concatenate([s, s[::-1]]) * length,
+                  np.concatenate([half, np.zeros_like(s)]))
+    lower = place(np.concatenate([s, s[::-1]]) * length,
+                  np.concatenate([np.zeros_like(s), -half[::-1]]))
+    ax.add_patch(Polygon(upper, facecolor=leaf_light, edgecolor=leaf_edge,
+                         linewidth=1.5, zorder=0))
+    ax.add_patch(Polygon(lower, facecolor=leaf_dark, edgecolor=leaf_edge,
+                         linewidth=1.5, zorder=0))
+
+
+    # 4. Central vein
+    vein = place(s[:-4] * length, np.zeros_like(s[:-4]))
+    ax.plot(vein[:, 0], vein[:, 1], color=vein_color, linewidth=1.2, zorder=0)
+
+    # 5. Side veins, going diagonally toward the edge
+    for p in [0.25, 0.45, 0.65]:
+        h = width / 2 * np.sin(np.pi * p ** 0.7) * 0.8
+        for side in [1, -1]:
+            v = place(np.array([p, p + 0.12]) * length, np.array([0, side * h]))
+            ax.plot(v[:, 0], v[:, 1], color=vein_color, linewidth=0.8, zorder=0)
+
+
+leaf_length = head_radius * 1.4
+leaf_width = head_radius * 0.6
+
+draw_leaf(stem_width / 2, -1.5 * limit, leaf_length, leaf_width, 30)
+draw_leaf(-stem_width / 2, -1.9 * limit, leaf_length, leaf_width, 150, flip=True)
 
 # 5b. Update function: shows only the first `frame` seeds
 def update(frame):
