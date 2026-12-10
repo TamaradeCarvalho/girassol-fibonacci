@@ -27,6 +27,7 @@ angle = n * golden_angle
 # 4c. Distance from the center (c × √n)
 c = 1
 radius = c * np.sqrt(n)
+radius = c * n  # EXPERIMENT: linear distance instead of √n
 
 # 4d. Convert angle + distance into x, y
 x = radius * np.cos(angle)
