@@ -2,6 +2,7 @@
 
 import numpy as np
 import matplotlib.pyplot as plt
+from matplotlib.animation import FuncAnimation
 from matplotlib.colors import LinearSegmentedColormap
 
 # 2. Create a square figure
@@ -37,8 +38,14 @@ radius = c * np.sqrt(n)
 x = radius * np.cos(angle)
 y = radius * np.sin(angle)
 
-# 5. Draw the seeds
-ax.scatter(x, y, s=20, c=n, cmap=sunflower_cmap)
+# 5a. Draw the seeds
+seeds = ax.scatter(x, y, s=20, c=n, cmap=sunflower_cmap)
+
+# 5b. Update function: shows only the first `frame` seeds
+def update(frame):
+    seeds.set_offsets(np.column_stack((x[:frame], y[:frame])))
+    seeds.set_array(n[:frame])
+    return seeds,
 
 # 6. Keep proportions equal and hide the axes
 ax.set_aspect("equal")
@@ -49,4 +56,13 @@ ax.set_ylim(-limit, limit)
 
 # 7. Show the plot
 ax.set_title(f"{np.rad2deg(golden_angle):.1f}°", color="#1c1c1c", fontsize=20)
+# 7. Animate and show the plot
+anim = FuncAnimation(
+    fig,
+    update,
+    frames=range(0, num_seeds + 1, 5),
+    interval=20,
+    blit=True,
+    repeat_delay=2000,
+)
 plt.show()
