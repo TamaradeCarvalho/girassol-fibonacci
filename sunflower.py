@@ -169,6 +169,7 @@ ax.set_ylim(-2.5 * limit, 1.05 * limit)
 # 7. Show the plot
 ax.set_title(f"{np.rad2deg(golden_angle):.1f}°", color="#1c1c1c", fontsize=20)
 # 7. Animate and show the plot
+fig.savefig("images/11_complete_sunflower.png", dpi=200)
 anim = FuncAnimation(
     fig,
     update,
