@@ -4,6 +4,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib.animation import FuncAnimation
 from matplotlib.colors import LinearSegmentedColormap
+from matplotlib.patches import Ellipse
 
 # 2. Create a square figure
 fig, ax = plt.subplots(figsize=(6, 6))
@@ -38,8 +39,32 @@ radius = c * np.sqrt(n)
 x = radius * np.cos(angle)
 y = radius * np.sin(angle)
 
-# 5a. Draw the seeds
-seeds = ax.scatter(x, y, s=20, c=n, cmap=sunflower_cmap)
+# 4e. Petal settings
+num_petals = 34                        # a Fibonacci number!
+head_radius = radius.max()             # edge of the seed head
+petal_length = head_radius * 0.7
+petal_width = head_radius * 0.22
+petal_color = "#f2b705"
+
+# 5. Draw the petals, then the seeds
+for k in range(num_petals):
+    petal_angle = k * 2 * np.pi / num_petals
+    distance = head_radius + petal_length * 0.35
+    petal_x = distance * np.cos(petal_angle)
+    petal_y = distance * np.sin(petal_angle)
+
+    petal = Ellipse(
+        (petal_x, petal_y),
+        width=petal_length,
+        height=petal_width,
+        angle=np.rad2deg(petal_angle),
+        facecolor=petal_color,
+        edgecolor="#b07c00",
+        linewidth=1.5,
+    )
+    ax.add_patch(petal)
+
+seeds = ax.scatter(x, y, s=20, c=n, cmap=sunflower_cmap, zorder=3)
 
 # 5b. Update function: shows only the first `frame` seeds
 def update(frame):
@@ -50,7 +75,7 @@ def update(frame):
 # 6. Keep proportions equal and hide the axes
 ax.set_aspect("equal")
 ax.axis("off")
-limit = radius.max() * 1.05
+limit = (head_radius + petal_length) * 1.05
 ax.set_xlim(-limit, limit)
 ax.set_ylim(-limit, limit)
 
