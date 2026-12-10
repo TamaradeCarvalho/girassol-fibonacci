@@ -5,9 +5,10 @@ import matplotlib.pyplot as plt
 from matplotlib.animation import FuncAnimation
 from matplotlib.colors import LinearSegmentedColormap
 from matplotlib.patches import Ellipse
+from matplotlib.patches import Ellipse, Rectangle
 
 # 2. Create a square figure
-fig, ax = plt.subplots(figsize=(6, 6))
+fig, ax = plt.subplots(figsize=(5.4, 9.6))
 
 # 3. Set a dark background (both the figure AND the plot area)
 background_color = "#9fd3ee"
@@ -45,8 +46,25 @@ head_radius = radius.max()             # edge of the seed head
 petal_length = head_radius * 0.7
 petal_width = head_radius * 0.22
 petal_color = "#f2b705"
+limit = (head_radius + petal_length) * 1.1
 
 # 5. Draw the back petals, the front petals, then the seeds
+# Stem
+stem_color = "#3f7d32"
+stem_width = head_radius * 0.10
+stem_bottom = -2.5 * limit
+
+stem = Rectangle(
+    (-stem_width / 2, stem_bottom),
+    stem_width,
+    -stem_bottom - head_radius,
+    facecolor=stem_color,
+    edgecolor="#2a5622",
+    linewidth=1.5,
+    zorder=0,
+)
+ax.add_patch(stem)
+
 back_petal_color = "#d99a00"
 
 for k in range(num_petals):
@@ -96,7 +114,7 @@ ax.set_aspect("equal")
 ax.axis("off")
 limit = (head_radius + petal_length) * 1.1
 ax.set_xlim(-limit, limit)
-ax.set_ylim(-limit, limit)
+ax.set_ylim(-2.5 * limit, 1.05 * limit)
 
 # 7. Show the plot
 ax.set_title(f"{np.rad2deg(golden_angle):.1f}°", color="#1c1c1c", fontsize=20)
